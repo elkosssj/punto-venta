@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corte de Caja - Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .admin-dashboard { display: flex; flex-direction: column; gap: 20px; margin-top: 10px; }
+        .row-panels { display: flex; gap: 20px; }
+        .data-panel { flex: 2; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); overflow-y: auto; max-height: 50vh; }
+        .chart-panel { flex: 1; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .active-panel { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #E0E0E0; }
+        /* Corrección de la cabecera roja de la tabla */
+        th { background-color: #8B0000; color: white; position: sticky; top: 0; z-index: 10; }
+        
+        .active-card { background: #FAFAFA; border-left: 4px solid #D5C4A1; padding: 15px; border-radius: 4px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    </style>
+</head>
+<body>
+
+    <div class="main-container" style="max-width: 1400px; width: 95%;">
+        
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+            <div>
+                <h1 style="font-family: 'Playfair Display', serif; color: #8B0000; font-size: 32px;">Panel Administrativo</h1>
+                <p style="color: #666;">Corte de Caja y Estadísticas</p>
+                <button onclick="window.location.href='index.html'" class="btn-link" style="margin-top: 10px; text-align: left; padding:0;">Cerrar Sesión</button>
+            </div>
+            
+            <div class="dashboard-totals">
+                <div class="total-card cash">
+                    Ventas Efectivo
+                    <span id="totalEfectivo">$0.0000</span>
+                </div>
+                <div class="total-card card">
+                    Ventas Tarjeta
+                    <span id="totalTarjeta">$0.0000</span>
+                </div>
+                <div class="total-card">
+                    Gran Total del Día
+                    <span id="granTotal">$0.0000</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-dashboard">
+            <div class="active-panel">
+                <h3 style="margin-bottom: 15px; color: #333; border-bottom: 2px solid #E0E0E0; padding-bottom: 10px;">Cuentas Activas de Mesas</h3>
+                <div id="activeTablesList"></div>
+            </div>
+
+            <div class="row-panels">
+                <div class="data-panel">
+                    <h3 style="margin-bottom: 15px; color: #333;">Historial de Cobros</h3>
+                    <table id="ventasTable">
+                        <thead>
+                            <tr>
+                                <th>Fecha/Hora</th>
+                                <th>Mesa</th>
+                                <th>Método</th>
+                                <th>Categoría</th>
+                                <th>Producto</th>
+                                <th>Cant.</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ventasBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="chart-panel">
+                    <h3 style="margin-bottom: 20px; color: #333;">Consumo por Categoría</h3>
+                    <canvas id="myPieChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="corte.js"></script>
+</body>
+</html>

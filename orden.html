@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomar Orden - Proyecto prueba</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="pos-layout">
+        <div class="menu-panel">
+            <div class="menu-header">
+                <h2>Menú Principal</h2>
+                <button onclick="window.location.href='mesas.html'" class="btn-small btn-secondary">Volver a Mesas</button>
+            </div>
+
+            <div class="categories-bar" id="categoriesBar"></div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+
+        <div class="ticket-panel">
+            <div class="ticket-header">
+                <h2 id="orderTableTitle">Comanda</h2>
+                <p>Orden actual</p>
+            </div>
+
+            <div class="ticket-items" id="ticketItems"></div>
+
+            <div class="ticket-summary">
+                <div class="summary-row total-row">
+                    <span>Total:</span>
+                    <span id="ticketTotal">$0.0000</span>
+                </div>
+                <button id="btnPayOrder" class="btn-submit" style="background-color: #2E7D32;">Proceder al Cobro</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="commentModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal" id="closeCommentModal">&times;</span>
+            <h2>Nota para Cocina</h2>
+            <p id="commentProductName" style="margin-bottom: 15px; font-weight: bold;"></p>
+            <div class="form-group" style="text-align: left;">
+                <textarea id="itemComment" rows="4" placeholder="Ej. Sin cebolla..." style="width: 100%; padding: 10px; border: 1px solid #D5C4A1; border-radius: 4px; font-family: 'Lato', sans-serif;"></textarea>
+            </div>
+            <div class="modal-actions">
+                <button id="saveCommentBtn" class="btn-submit">Guardar Nota</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-width: 400px;">
+            <span class="close-modal" id="closePaymentModal">&times;</span>
+            <h2>Ticket de Consumo</h2>
+            <p id="paymentTableTitle" style="color: #666; margin-bottom: 20px;"></p>
+            
+            <div style="background: #FAFAFA; padding: 25px 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; border: 2px dashed #D5C4A1;">
+                <p style="font-size: 16px; color: #666; margin-bottom: 10px;">Total a pagar</p>
+                <div id="payTotalFinal" style="font-size: 36px; font-weight: bold; color: #8B0000;">
+                    $0.0000
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 10px; text-align: left; color: #4A4A4A; font-size: 16px;">¿Cómo pagará el cliente?</h3>
+            <div class="payment-methods">
+                <button id="btnEfectivo" class="btn-metodo active">Efectivo</button>
+                <button id="btnTarjeta" class="btn-metodo">Tarjeta</button>
+            </div>
+            
+            <div class="modal-actions">
+                <button id="confirmPaymentBtn" class="btn-submit" style="background-color: #2E7D32; font-size: 18px;">Cobrar y Liberar Mesa</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="orden.js"></script>
+</body>
+</html>
